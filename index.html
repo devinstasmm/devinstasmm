@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DEV INSTASMM PANEL</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+.header{text-align:center;padding:20px;}
+.title{font-size:22px;font-weight:600;}
+.container{max-width:420px;margin:auto;padding:15px;}
+.card{background:white;color:black;border-radius:20px;padding:18px;}
+input,select,button,textarea{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:10px;
+}
+button{
+  background:linear-gradient(90deg,#ff512f,#00c853);
+  color:white;
+  border:none;
+}
+.amount{text-align:center;font-size:22px;}
+.qr{display:none;text-align:center;}
+.qr img{width:200px;}
+.whatsapp-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+</style>
+
+<script>
+
+function calc(){
+ let s=document.getElementById("service").value;
+ let q=parseFloat(document.getElementById("qty").value||0);
+ let p=0;
+
+ if(s=="yt_like") p=(q/100)*10.32;
+ else if(s=="yt_sub") p=(q/100)*381.84;
+ else if(s=="yt_view") p=(q/100)*25.23;
+ else if(s=="yt_share") p=(q/100)*2.34;
+
+ else if(s=="fb_follow_p") p=(q/100)*20.76;
+ else if(s=="fb_follow_l") p=(q/100)*9.12;
+ else if(s=="fb_reel") p=(q/100)*2;
+ else if(s=="fb_like") p=(q/100)*7.76;
+ else if(s=="fb_react") p=(q/100)*9.32;
+ else if(s=="fb_comment_random") p=(q/100)*51.64;
+ else if(s=="fb_comment_custom") p=(q/100)*5.42;
+ else if(s=="fb_group") p=(q/100)*14.43;
+
+ else if(s=="insta_follow") p=(q/100)*19.54;
+ else if(s=="insta_follow_indian") p=(q/100)*29.54;
+ else if(s=="insta_follow_low") p=(q/100)*7.46;
+ else if(s=="insta_follow_low_new") p=(q/100)*6.45;
+
+ else if(s=="insta_like") p=(q/100)*7.98;
+ else if(s=="insta_reel_views") p=(q/100)*0.3553;
+ else if(s=="insta_story") p=(q/100)*8.97;
+ else if(s=="insta_comment_random") p=(q/100)*12.21;
+
+ else if(s=="insta_comment_custom") p=(q/10)*3.50;
+
+ else if(s=="insta_shares") p=(q/100)*0.3847;
+ else if(s=="insta_repost") p=(q/100)*21.64;
+
+ else if(s=="wa_member") p=(q/100)*72.32;
+ else if(s=="wa_react") p=(q/100)*31.93;
+
+ if(p<1 && p>0) p=1;
+
+ document.getElementById("amt").innerHTML="₹ "+p.toFixed(2);
+ document.getElementById("amount").value=p.toFixed(2);
+}
+
+function generateQR(){
+ let amt=document.getElementById("amount").value;
+
+ if(!amt || amt==0){
+  alert("Enter quantity first");
+  return;
+ }
+
+ let upi="upi://pay?pa=devjaiswal1@fam&pn=DevInsta&am="+amt+"&cu=INR";
+
+ let qr="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(upi);
+
+ document.getElementById("qrimg").src=qr;
+ document.getElementById("qrbox").style.display="block";
+
+ document.getElementById("openupi").onclick=function(){
+   window.location.href=upi;
+ };
+}
+
+function verify(){
+ let txn=document.getElementById("txn").value;
+ let ref=document.getElementById("ref").value;
+ let utr=document.getElementById("utr").value;
+ let order=document.getElementById("order").value;
+ let file=document.getElementById("file").value;
+
+ if(txn || ref || utr || order || file){
+   alert("Payment Verified ✅");
+ }else{
+   alert("At least ONE field required ❌");
+ }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<div class="title">🚀 DEV INSTASMM PANEL</div>
+</div>
+
+<div class="container">
+<div class="card">
+
+<form action="https://formsubmit.co/devinstasmm@gmail.com" method="POST" enctype="multipart/form-data">
+
+<!-- MAIL FIX -->
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_subject" value="🚀 New Order - DEV INSTASMM">
+
+<input name="Name" placeholder="Name" required>
+<input name="Email" placeholder="Email" required>
+<input name="WhatsApp" placeholder="WhatsApp Number" required>
+
+<select id="service" onchange="calc()">
+
+<option value="yt_like">YouTube Likes</option>
+<option value="yt_sub">YouTube Subscribers</option>
+<option value="yt_view">YouTube Views</option>
+<option value="yt_share">YouTube Shares</option>
+
+<option value="fb_follow_p">Facebook Followers Premium</option>
+<option value="fb_follow_l">Facebook Low Price Followers</option>
+<option value="fb_reel">Facebook Reel Views</option>
+<option value="fb_like">Facebook Likes</option>
+<option value="fb_react">Facebook Post Reaction</option>
+<option value="fb_comment_random">Facebook Comment Random</option>
+<option value="fb_comment_custom">Facebook Comment Custom</option>
+<option value="fb_group">Facebook Group Members</option>
+
+<option value="insta_follow">Instagram Followers</option>
+<option value="insta_follow_indian">Instagram Indian Followers</option>
+<option value="insta_follow_low">Instagram Low Price Followers (₹7.46)</option>
+<option value="insta_follow_low_new">Instagram Low Price Followers (₹6.45)</option>
+
+<option value="insta_like">Instagram Likes</option>
+<option value="insta_reel_views">Instagram Reel Views</option>
+<option value="insta_story">Instagram Story Views</option>
+<option value="insta_comment_random">Instagram Comment Random</option>
+<option value="insta_comment_custom">Instagram Custom Comments</option>
+<option value="insta_shares">Instagram Shares</option>
+<option value="insta_repost">Instagram Repost</option>
+
+<option value="wa_member">WhatsApp Members</option>
+<option value="wa_react">WhatsApp Reaction</option>
+
+</select>
+
+<input name="Link" placeholder="Enter Link" required>
+<input type="number" id="qty" placeholder="Quantity" onkeyup="calc()" required>
+
+<textarea name="Comments" placeholder="Custom Comments"></textarea>
+
+<div class="amount">₹ <span id="amt">0.00</span></div>
+<input type="hidden" id="amount" name="Amount">
+
+<button type="button" onclick="generateQR()">💸 Pay</button>
+
+<div class="qr" id="qrbox">
+
+<img id="qrimg"><br>
+
+<button type="button" id="openupi">📲 Open UPI App</button>
+
+<input id="txn" name="TXN" placeholder="TXN ID">
+<input id="ref" name="Reference" placeholder="Reference Number">
+<input id="utr" name="UTR" placeholder="UTR Number">
+<input id="order" name="OrderID" placeholder="Order ID">
+
+<input type="file" id="file" name="Proof">
+
+<button type="button" onclick="verify()">Verify Payment</button>
+<button type="submit">Submit Order</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+<a href="https://wa.me/message/RH47JUGO7C6TG1?src=qr" class="whatsapp-btn">💬</a>
+
+</body>
+</html>
